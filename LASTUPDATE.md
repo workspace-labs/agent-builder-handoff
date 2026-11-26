@@ -1,4 +1,25 @@
-# Last update — 2026-11-18
+# Last update — 2026-11-26
+
+## No review: the owner's lines stand alone
+
+When the owner has said there will be no independent review, nobody reads the
+reviewer's part. The handoff is now the owner's lines alone (H69):
+
+- **Checked by me** says what only the builder checked.
+- **Not checked** says what nobody checked.
+- **Your next step** names the owner's own decision: keep it, try it first, or
+  ask for a review after all.
+
+No status line, no START and STOP lines, no reviewer's part. The full report is
+written only if the owner asks for it.
+
+Whether there is a review is best asked once, at the start of the work, by an
+always-loaded instruction. When nobody has said, the builder assumes there is
+one, so nothing changes for projects that do not ask.
+
+---
+
+# Earlier — 2026-11-18
 
 ## The owner's lines: every handoff opens in plain words (H69)
 

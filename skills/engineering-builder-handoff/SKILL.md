@@ -33,7 +33,7 @@ The flow is **BUILD → VERIFY → EVIDENCE → HANDOFF → STOP → INDEPENDENT
 - **A required delivery format governs the shape.** Write in it, carrying this skill's substance as labeled lines under its nearest headings, rather than as a separate report competing with it. A looser format does not by itself remove the substance; an explicit project or owner limit does — then say what was left out and where the detail can be found. When the handoff goes into a tool or a file, the final message says where it went, with its status and next gate.
 - **software-engineering-build-standard** governs how the work is engineered and when it is done; this skill governs how the finished work is reported. When both activate, both apply, in one handoff that uses this skill's layout. That standard's handoff list is content to include, not a separate format: the objective goes in the scope, architectural impact in the implementation summary, unresolved risks in the risks. Fix concerning self-check answers that fall within the authorized scope before handing off; report what remains as a risk, with the smallest correction that would remove it. If its completion criteria are not met, finish the work or send a Blocked handoff naming them; acceptance steps that belong to later gates, such as a staging sign-off, are named as gates instead. Do not restate the build standard itself.
 - **Finding IDs, severities and acceptance gates belong to the project and its reviewer.** Preserve them exactly, record any disagreement only beside them in the findings (H54, H55), and name the project's own gates (H23).
-- **No independent review authorized?** Do not invent a reviewer or a review: use the no-review status, list what nobody but the builder has checked, and name the owner's gate.
+- **No independent review authorized?** Do not invent a reviewer or a review. When the owner has said there will be no review, nobody reads the reviewer's part, so the handoff is the owner's lines alone (H69): **Checked by me** says what only the builder checked, **Not checked** says what nobody checked, and **Your next step** names the owner's own decision (keep it, try it first, or ask for a review after all). No status line, no start and stop lines, no reviewer's part; write the full report only if the owner asks for it. Whether there is a review is best asked once, at the start of the work, by an always-loaded instruction; when nobody has said, assume there is one.
 
 ## When it applies (H1)
 
@@ -242,7 +242,7 @@ Your next step: <the one thing the owner does now> | nothing
   - below: `**■ STOP — the part for <reviewer> ends here.**`
 
   Nothing follows the stop line. The REVIEW PROMPT markers of relay mode stay as they are, inside these two lines.
-- **The handoff below stays whole.** After the start line, write the handoff exactly as this skill describes. Nothing is cut from it because these lines exist. When the project's delivery format already has its own place for the owner, write the lines there instead of twice.
+- **The handoff below stays whole.** Only when the owner has said there will be no review do these lines stand alone (see Precedence). Otherwise, after the start line, write the handoff exactly as this skill describes. Nothing is cut from it because these lines exist. When the project's delivery format already has its own place for the owner, write the lines there instead of twice.
 
 Example, for the padding fix above:
 
@@ -296,11 +296,11 @@ Before sending a handoff, confirm each item below; for a Compact or Blocked hand
 12. Open findings are preserved with their IDs.
 13. No secrets or private data are present.
 14. The commit or working-tree state is clear.
-15. The reviewer handoff asks for independent verification, not acceptance — or, with no independent review authorized, lists what only the builder checked.
+15. The reviewer handoff asks for independent verification, not acceptance — or, with no independent review authorized, the owner's lines alone list what only the builder checked.
 16. The next gate is explicit.
 17. The builder stopped instead of starting unauthorized work.
 18. When the handoff relays through the owner to another session, it is inside the REVIEW PROMPT block with the trailer appended in full (H67, H68).
-19. The owner's lines open the handoff in plain words and ordinary text, say nothing the handoff does not say, give no verdict, and name the owner's next step; a bold start line and stop line frame the reviewer's part (H69).
+19. The owner's lines open the handoff in plain words and ordinary text, say nothing the handoff does not say, give no verdict, and name the owner's next step; a bold start line and stop line frame the reviewer's part, when there is one (H69).
 
 If any important answer is no, fix the handoff before sending it.
 

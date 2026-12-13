@@ -1,4 +1,15 @@
-# Last update — 2026-11-26
+# Last update — 2026-12-13
+
+## Builder choices (H70)
+
+When the task and project leave a choice open and it matters outside the code,
+the builder should record it on the spot — what was open, what they chose and why.
+The owner sees it in plain words, even without a review. The reviewer checks
+the choices against the work and looks for any the builder missed.
+
+---
+
+# Earlier — 2026-11-26
 
 ## No review: the owner's lines stand alone
 

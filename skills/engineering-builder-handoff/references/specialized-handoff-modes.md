@@ -40,6 +40,7 @@ OLD IMPLEMENTATION: <the test fails — how that was shown> | NOT CHECKED — <c
 NEW IMPLEMENTATION: <the test passes — suite and exact counts> | NOT RUN — <why>
 ADJACENT REGRESSION SURFACES: <surfaces checked → result> | NOT CHECKED — <which, and why>
 FILES CHANGED · CONTRACT / DATA · BEHAVIOR (BEFORE / AFTER): <as in the Standard order>
+BUILDER CHOICES: <for this patch, as in the Standard order. If an inferred correction is listed here, point here from REQUIRED CORRECTION and keep it marked as inferred.>
 DEVIATION FROM THE REQUIRED CORRECTION: NONE | <what differs, and who agreed>
 COMMIT: <hash and message> | uncommitted — <why> | COMMIT: PENDING OWNER APPROVAL | COMMIT: NONE — NOT PERMITTED
 SIDE EFFECTS · LIMITATIONS · OTHER FINDINGS: <as in the Standard order>

@@ -14,13 +14,13 @@ The skill is in this repo — [`skills/`](skills).
 
 ![builderhandoff. One finished job, one handoff, two readers: plain words for you on top, and the proof for the reviewer between a START line and a STOP line.](media/builder-handoff-hero.png)
 
-*One small fix, handed over. You read four plain lines. The reviewer gets the proof, between START and STOP. Then the builder stops.*
+*One small fix, handed over. The picture shows an earlier example. You now get one more line about what the builder chose for you and why. The reviewer gets the proof, between START and STOP. Then the builder stops.*
 
 ---
 
 ## What it asks of an agent
 
-- **Speak to the owner first, in plain words.** Every handoff opens with a few lines for the person who asked: what was done, what the builder checked, what nobody checked, and their next step. The reviewer's part comes after.
+- **Speak to the owner first, in plain words.** Every handoff opens with a few lines for the person who asked: what was done, what the builder chose for them and why, what the builder checked, what nobody checked, and their next step. The reviewer's part comes after.
 - **Size the handoff by risk, not by lines changed.** A small fix gets a few lines. A one-line change to saved data gets the full report.
 - **Keep facts, evidence and claims apart.** A claim never passes as proof, and the builder's own checks are never called independent.
 - **Say what wasn't checked, and why.** A check that didn't run is written down, never left out.
@@ -47,7 +47,7 @@ cp -R agent-builder-handoff/skills/engineering-builder-handoff ~/.claude/skills/
 
 It does not care which agent builds and which reviews. Claude, Codex, Grok, DeepSeek or another: whoever built the work writes the handoff, and it names the reviewer your project names.
 
-It loads on its own when the builder finishes engineering work. The core is [`SKILL.md`](skills/engineering-builder-handoff/SKILL.md), and four reference files load only when the work needs them. A project's own rules, its recorded decisions and the owner's instructions always come first.
+It loads on its own when the builder finishes engineering work. The core is [`SKILL.md`](skills/engineering-builder-handoff/SKILL.md), and five reference files load only when the work needs them. A project's own rules, its recorded decisions and the owner's instructions always come first.
 
 ---
 

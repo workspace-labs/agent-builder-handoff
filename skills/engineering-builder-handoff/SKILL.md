@@ -9,7 +9,7 @@ When an agent, as the builder, finishes meaningful software engineering work, it
 
 **Golden principle (H66):** the handoff is not written to prove the builder was right. It is written so another engineer can efficiently determine whether the builder was right.
 
-Anchors H1–H69 follow this standard's source specification, which has no H38. The `H` prefix keeps them distinct from the `§` anchors of software-engineering-build-standard. They are for citing this standard; handoffs do not need to include them.
+Anchors H1–H70 follow this standard's source specification, which has no H38. The `H` prefix keeps them distinct from the `§` anchors of software-engineering-build-standard. They are for citing this standard; handoffs do not need to include them.
 
 ## Role boundary
 
@@ -33,7 +33,7 @@ The flow is **BUILD → VERIFY → EVIDENCE → HANDOFF → STOP → INDEPENDENT
 - **A required delivery format governs the shape.** Write in it, carrying this skill's substance as labeled lines under its nearest headings, rather than as a separate report competing with it. A looser format does not by itself remove the substance; an explicit project or owner limit does — then say what was left out and where the detail can be found. When the handoff goes into a tool or a file, the final message says where it went, with its status and next gate.
 - **software-engineering-build-standard** governs how the work is engineered and when it is done; this skill governs how the finished work is reported. When both activate, both apply, in one handoff that uses this skill's layout. That standard's handoff list is content to include, not a separate format: the objective goes in the scope, architectural impact in the implementation summary, unresolved risks in the risks. Fix concerning self-check answers that fall within the authorized scope before handing off; report what remains as a risk, with the smallest correction that would remove it. If its completion criteria are not met, finish the work or send a Blocked handoff naming them; acceptance steps that belong to later gates, such as a staging sign-off, are named as gates instead. Do not restate the build standard itself.
 - **Finding IDs, severities and acceptance gates belong to the project and its reviewer.** Preserve them exactly, record any disagreement only beside them in the findings (H54, H55), and name the project's own gates (H23).
-- **No independent review authorized?** Do not invent a reviewer or a review. When the owner has said there will be no review, nobody reads the reviewer's part, so the handoff is the owner's lines alone (H69): **Checked by me** says what only the builder checked, **Not checked** says what nobody checked, and **Your next step** names the owner's own decision (keep it, try it first, or ask for a review after all). No status line, no start and stop lines, no reviewer's part; write the full report only if the owner asks for it. Whether there is a review is best asked once, at the start of the work, by an always-loaded instruction; when nobody has said, assume there is one.
+- **No independent review authorized?** Do not invent a reviewer or a review. When the owner has said there will be no review, nobody reads the reviewer's part, so the handoff is the owner's lines alone (H69): **What I chose for you** still summarizes the choices and reasons (H70), **Checked by me** says what only the builder checked, **Not checked** says what nobody checked, and **Your next step** names the owner's own decision (keep it, try it first, or ask for a review after all). No status line, no start and stop lines, no reviewer's part; write the full report only if the owner asks for it. Whether there is a review is best asked once, at the start of the work, by an always-loaded instruction; when nobody has said, assume there is one.
 
 ## When it applies (H1)
 
@@ -72,6 +72,24 @@ Take every fact from the repository and from runs that actually happened, never 
 - **Verification that actually ran**, with exact counts, and every relevant check that did not (H11, H48).
 - **Evidence locations** (H14) and **finding IDs** exactly as given (H54).
 
+### Builder choices (H70)
+
+When the task is silent or unclear, check the project documents and accepted decisions first. If they settle the point, leave it off the list. Otherwise, would another reasonable choice change what a user sees or can do, what is stored or for how long, security, privacy, permissions, cost, or an interface people or other code rely on? If so, list it. Leave out internal details such as a variable name or the shape of a private helper.
+
+Prefer to record what was left open, what you chose and why **when you make the choice**. This skill usually loads at the end, so early recording is best requested by an always-loaded instruction.
+
+Ground the choice itself in the work. A reason you recall is a builder claim, never evidence of what changed or ran. Use the first description that fits each choice.
+
+- `REASON RECORDED AT THE TIME` — give the reason written down when the choice was made.
+- `REASON RECALLED FROM THIS SESSION` — without a note, give the reason you actually had if you made the choice in this same session and remember why.
+- `REASON NOT RECORDED` — you have neither a record nor that recollection. This includes a choice by another builder or from an earlier session with no recorded reason.
+
+Never invent a reason at handoff, however plausible it sounds.
+
+Only list choices you can reasonably make within scope. All stops in section 3 still apply, including unapproved material scope expansion (H56).
+
+Interpreting an unclear requirement remains a deviation (H16). When it qualifies here, give the choice once under BUILDER CHOICES and point to it from DEVIATIONS. Keep all other deviations there. Silence alone is no deviation.
+
 ## 3. Stop when the work has to stop
 
 Stop when the problem appears, not at the end (H19, H24, H56):
@@ -86,6 +104,7 @@ Then send a Blocked handoff. It is self-contained and needs no reference file.
 HANDOFF (Blocked) — BLOCKED — OWNER DECISION REQUIRED
 Authorized: <the task> · Baseline: <branch @ commit, working-tree state>
 Done so far: <changes, with their commit or uncommitted state — left as they are>
+Builder choices: <what was left open · what you chose before the stop · why> | NONE FOUND
 Blocker: <what stopped the work, with the evidence already in hand>
 Not done / not verified: <what remains>
 Decision needed: <the question, the options where known, and your recommendation marked as one>
@@ -115,6 +134,7 @@ Use these phrases exactly where they apply:
 - **Verification:** `NOT RUN` · `NOT VERIFIED` · `NOT MEASURED` · `NOT CHECKED` · `NOT CAPTURED` · `NO REGRESSION FOUND WITHIN THE CHECKED SURFACES` · `PERFORMANCE: NOT MEASURED`
 - **Baseline and state:** `BASELINE NOT ESTABLISHED` · `TEST BASELINE: NOT ESTABLISHED` · `COMMIT: PENDING OWNER APPROVAL` · `COMMIT: NONE — NOT PERMITTED` · `ROLLBACK POINT: NONE ESTABLISHED`
 - **Change:** `NONE` · `CONTRACT / DATA CHANGE: NONE` · `INTENDED BEHAVIOR CHANGE: NONE` · `UNINTENDED BEHAVIOR CHANGE: NONE FOUND` · `DEVIATIONS: NONE` · `EXTERNAL SIDE EFFECTS: NONE` · `DEPENDENCIES: UNCHANGED`
+- **Builder choices:** `BUILDER CHOICES: NONE FOUND` · `REASON RECORDED AT THE TIME` · `REASON RECALLED FROM THIS SESSION` · `REASON NOT RECORDED`
 - **Findings:** `CORRECTED / DELIVERED FOR RE-REVIEW` · `PARTIALLY CORRECTED / REMAINS OPEN` · `BUILDER-DISCOVERED / PENDING REVIEW` · `SEVERITY: BUILDER ESTIMATE`
 
 ## 5. Write the handoff
@@ -127,6 +147,7 @@ A Compact handoff is self-contained and needs no reference file unless an emphas
 
 - Each line may be a short phrase. Drop "Not authorized" when nothing nearby was at stake.
 - Add a line only when there is something to report: a deviation, an external side effect or deletion, private-data handling, a builder-discovered problem.
+- Include the Builder choices line only for choices you found (H70). In Compact, omitting it means `BUILDER CHOICES: NONE FOUND`.
 - An uncommitted change is identified by its base commit and changed file; add a diff hash only when the working tree may change before review. This skill reports the commit state; it does not decide whether to commit.
 - With no independent review authorized, replace "Reviewer, verify" with "Unverified by anyone but the builder: …".
 
@@ -135,6 +156,7 @@ HANDOFF (Compact) — DELIVERED FOR INDEPENDENT REVIEW
 Authorized: <the task> · Not authorized: <nearby work deliberately left alone>
 Baseline: <branch @ commit, working-tree state> | BASELINE NOT ESTABLISHED — <why>
 Change: <file · element>: <before> → <after>. CONTRACT / DATA CHANGE: NONE
+Builder choices: <only if any — what was left open · what you chose · why>
 Behavior: intended <the change> · unintended NONE FOUND in <what was checked> | NOT VERIFIED
 Builder verification: <what ran, its result, where any evidence is> | NOT RUN — <why> · NOT VERIFIED: <gaps>
 Commit: <hash, message, pushed or not> | uncommitted — <why> | PENDING OWNER APPROVAL | NONE — NOT PERMITTED
@@ -149,17 +171,18 @@ HANDOFF (Compact) — DELIVERED FOR INDEPENDENT REVIEW
 Authorized: add space below the Save button on the settings screen · Not authorized: any other layout change
 Baseline: main @ 4f2c9e1, clean working tree
 Change: src/settings/settings.css `.save-row`: padding-bottom 8px → 16px. CONTRACT / DATA CHANGE: NONE
+Builder choices: no size specified for the gap below Save · 16px in all · REASON RECORDED AT THE TIME — to match the space above Save.
 Behavior: intended 8px more space below Save · unintended NONE FOUND on the settings screen
 Builder verification: lint passed; searched for .save-row — used only on the settings screen; before/after screenshots at 1280px and 360px widths (evidence/save-row.png) · NOT VERIFIED: a physical phone
 Commit: a91d03b "Settings: more space below Save", not pushed
-Reviewer, verify: the settings screen on a physical phone; that the diff 4f2c9e1..a91d03b changes only this rule
+Reviewer, verify: the settings screen on a physical phone; that the diff 4f2c9e1..a91d03b changes only this rule; whether the gaps match and any other choice was left out
 Next gate: WAITING FOR INDEPENDENT REVIEW
 ```
 
 ### Standard order
 
 1. **Status** — one of the statuses above, or the project's equivalent.
-2. **Baseline** (H3); **scope** — AUTHORIZED / NOT AUTHORIZED (H4); and the **owner decisions** that shaped the work or are still required.
+2. **Baseline** (H3); **scope** — AUTHORIZED / NOT AUTHORIZED (H4); the **owner decisions** that shaped the work or are still required; **builder choices** (H70) — what was left open · what you chose · why, or `BUILDER CHOICES: NONE FOUND`.
 3. **Implementation summary** — per meaningful change: where, before → after, affected contract, why it is correct, invariants preserved, and the architectural impact where the build standard applies (H5).
 4. **Files changed** — every intentionally changed file, authored separated from generated, with a reason each (H6, H61).
 5. **Contract / data change** — or `NONE` (H7) — and **protected areas** (H8).
@@ -196,7 +219,7 @@ Start with the status line, then:
 - finding status `CORRECTED / DELIVERED FOR RE-REVIEW`;
 - the re-review handoff and the next gate.
 
-Then add the Standard sections those items do not cover — files changed, contract / data change, behavior change, side effects, limitations and other findings — at the depth the size needs. A small corrective patch may carry all of it in a few lines.
+Then add the Standard sections those items do not cover — builder choices for this patch (H70, by size), files changed, contract / data change, behavior change, side effects, limitations and other findings — at the depth the size needs. A small corrective patch may carry all of it in a few lines.
 
 Section names may adapt to the task and to the project's format; the information an independent reviewer needs may not disappear (H33).
 
@@ -211,6 +234,7 @@ Avoid these unless the evidence proves exactly that statement: "Perfect." · "De
 Tell the reviewer what to verify independently: never just "Please review", and never a verdict to sign.
 
 - Cover what applies: baseline and commit identity, the exact implementation contract, the primary reproduction, regression surfaces, negative and edge cases, protected areas, test claims to rerun, evidence to check, limitations to judge, findings to close or reopen.
+- Ask the reviewer to look for unlisted builder choices even if the list is empty, and to judge each listed choice against the task, the work and the reason given (H70).
 - Phrase each item so the reviewer could prove it false. Good: "Independently determine whether changing the date display format leaves stored due dates unchanged." Bad: "Confirm this is correct and accept it."
 - Include contrary and failed results. Never argue for acceptance, select only favorable evidence, or imply that passing builder tests proves acceptance.
 - Point to earlier sections instead of repeating their facts. A reviewer handoff sent on its own must carry its target commit and the builder's counts itself.
@@ -227,16 +251,18 @@ The handoff is written for the reviewer. The owner reads it first, and may not b
 ```
 FOR YOU
 What I did: <the change, in one everyday sentence>
+What I chose for you: <what was left open, what you chose and why> | I found none.
 Checked by me: <what ran, and what it showed>
 Not checked: <what nobody has checked yet> | nothing left out
 Your next step: <the one thing the owner does now> | nothing
 ```
 
 - **Plain words.** Short sentences, in the language the owner writes in. No code marks, no capital status phrases, no anchors, and no finding ID without a few words saying what the finding is. A file name or a command appears only when the owner has to use it.
+- **What I chose for you** includes every choice on the list (H70), even when these lines stand alone. Give the reason in plain words with its source ("The note made at the time says ..." or "I remember choosing it because ..."). If unknown, say "I don't know why."
 - **A summary, never an addition.** Each line repeats something the handoff below says, and never says it more strongly. These are the builder's own checks: do not write "proven", "verified", "safe" or "it works". A check that failed or did not run is said here too; bad news is never left for the reviewer's part alone.
 - **Never a verdict.** The builder does not tell the owner to accept the work. "Your next step" names what the owner does at the next gate: paste the block to the reviewer, make the decision a Blocked handoff is waiting for, or nothing. For a Blocked handoff, write the question and each option here, one short plain line an option, with the builder's pick marked as a recommendation; never send the owner to read them "below".
 - **Ordinary text, never a code block.** The template above is fenced only to show its shape. Write the owner's lines as normal text: the heading **FOR YOU** on its own line first, then each label in bold. Many terminals show code blocks and code marks in a pale colour the owner cannot read.
-- **Short, one label a line.** Each label starts its own line, as in the template; never run them together into a paragraph. One or two sentences a label. When Blocked, add one line an option.
+- **Short, one label a line.** Each label starts its own line, as in the template; never run them together into a paragraph. One or two sentences a label. For several choices, replace that limit under "What I chose for you" with one short plain line per choice. When Blocked, add one line an option.
 - **A start line and a stop line.** The owner must see at a glance where the reviewer's part begins and where it ends. Put one bold line of ordinary text directly above it and one directly below it, outside any code block and outside any REVIEW PROMPT block:
   - above: `**▶ START — the part for <reviewer>. Copy from the next line.**` in relay mode, otherwise `**▶ START — the part for the reviewer. You do not need to read it.**`
   - below: `**■ STOP — the part for <reviewer> ends here.**`
@@ -249,6 +275,7 @@ Example, for the padding fix above:
 ```
 FOR YOU
 What I did: added more space below the Save button on the settings screen.
+What I chose for you: the task didn't say how much space to add. I wrote down at the time that I doubled the gap to match the space above Save.
 Checked by me: the style check passed, and the before and after pictures look right at desktop and phone width.
 Not checked: a real phone.
 Your next step: send the report below to the reviewer.
@@ -301,6 +328,7 @@ Before sending a handoff, confirm each item below; for a Compact or Blocked hand
 17. The builder stopped instead of starting unauthorized work.
 18. When the handoff relays through the owner to another session, it is inside the REVIEW PROMPT block with the trailer appended in full (H67, H68).
 19. The owner's lines open the handoff in plain words and ordinary text, say nothing the handoff does not say, give no verdict, and name the owner's next step; a bold start line and stop line frame the reviewer's part, when there is one (H69).
+20. Each builder choice you found has one entry with what was open, the choice and the reason (marked as recorded at the time or recalled from this session) or `REASON NOT RECORDED`. The empty case follows the size rule and the owner's line is present either way (H70).
 
 If any important answer is no, fix the handoff before sending it.
 
@@ -310,10 +338,10 @@ Compact and Blocked handoffs are self-contained unless an emphasis mode or relay
 
 | File | Load for | Holds |
 |---|---|---|
-| `references/core-handoff-contract.md` | Standard and Full handoffs, and Corrective handoffs at Full size | the full template and the rules for baseline, scope, owner decisions, implementation, files, contract and data, protected areas, behavior, Git, deviations and scope expansion, limitations, findings, IDs and severity, new defects, rollback, side effects, deletions, generated artifacts, dependencies and the next gate |
+| `references/core-handoff-contract.md` | Standard and Full handoffs, and Corrective handoffs at Full size | the full template and the rules for baseline, scope, owner decisions, builder choices (H70), implementation, files, contract and data, protected areas, behavior, Git, deviations and scope expansion, limitations, findings, IDs and severity, new defects, rollback, side effects, deletions, generated artifacts, dependencies and the next gate |
 | `references/verification-and-evidence.md` | Standard, Full and Corrective handoffs | tests, verification results, failure testing, regressions, claims and evidence, reproduction, before and after, tolerances, hashes, data preservation, repeated runs, environment, conflicting sources, performance, manual observation, private evidence |
-| `references/reviewer-handoff.md` | Full handoffs, and any Standard or Full handoff with no independent review authorized | the reviewer challenge list and its template, adversarial attack surfaces, the corrective re-review, the no-review handoff |
+| `references/reviewer-handoff.md` | Full handoffs, and any Standard or Full handoff with no independent review authorized | the reviewer challenge list (including builder choices) and its template, adversarial attack surfaces, the corrective re-review, the no-review handoff |
 | `references/specialized-handoff-modes.md` | Corrective handoffs and any emphasis mode | Corrective, Refactor, Migration / persistence, Release / signing, Device, Documentation and Architecture |
 | `references/relay-prompt-format.md` | relay mode — a handoff the owner carries to a reviewer in a different session | the paste-ready block markers and round numbering, the reviewer trailer, and the return trip |
 
-Provenance: before this skill was built, the open skills ecosystem was searched on 2026-09-17 for engineering handoff, handoff report, review handoff, implementation report and completion report skills. The nearest results were session-continuity handoffs, reviewer-side quality gates and a design-review phase; none was a builder claim package for independent review. Relay mode (H67, H68) was added on 2026-09-29 for owner-ferried review loops between agents in separate sessions. The owner's lines (H69) were added on 2026-11-18 because the owner could not read a handoff written only for the reviewer.
+Provenance: before this skill was built, the open skills ecosystem was searched on 2026-09-17 for engineering handoff, handoff report, review handoff, implementation report and completion report skills. The nearest results were session-continuity handoffs, reviewer-side quality gates and a design-review phase; none was a builder claim package for independent review. Relay mode (H67, H68) was added on 2026-09-29 for owner-ferried review loops between agents in separate sessions. The owner's lines (H69) were added on 2026-11-18 because the owner could not read a handoff written only for the reviewer. Builder choices (H70) were added on 2026-12-13 because choices the task never decided were reaching the owner with no record of the reason.

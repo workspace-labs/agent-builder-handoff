@@ -7,6 +7,7 @@ What a Standard, Full, Corrective or Blocked handoff states about the work itsel
 - Standard and Full template
 - H3 Baseline first
 - H4 Authorized objective and owner decisions
+- H70 Builder choices
 - H5 Implementation summary
 - H6 Files changed and H61 generated artifacts
 - H7 Contract and data changes
@@ -35,6 +36,7 @@ STATUS: DELIVERED FOR INDEPENDENT REVIEW | DELIVERED — NO INDEPENDENT REVIEW A
 BASELINE           project · version · branch · starting commit · working tree · prior accepted state or finding · test baseline
 SCOPE              AUTHORIZED: …  /  NOT AUTHORIZED: …
 OWNER DECISIONS    decisions that shaped the work (where recorded) · decisions still required
+BUILDER CHOICES    <what was left open · what you chose · reason and source or REASON NOT RECORDED> | NONE FOUND
 IMPLEMENTATION     per change: file · function or component · before → after · contract · why correct · invariants preserved · architectural impact
 FILES CHANGED      path · class · reason; authored and generated listed separately
 CONTRACT / DATA    NONE, or the precise change
@@ -85,6 +87,10 @@ NOT AUTHORIZED: invoice layout changes, payment reminders, database schema work.
 This protects against scope creep. Unrelated cleanup is not part of the task: do not claim it as such, and if it happened anyway, report it as a deviation (H16).
 
 Record the owner decisions that shaped the work — "no commits", "no independent review", an approved scope expansion — with where each was given, and list the decisions still required. A decision is only recorded here; the builder never makes it.
+
+## H70 Builder choices
+
+Use the test in section 2 of `SKILL.md` for both silent and unclear requirements. Give each qualifying choice one entry with what was left open, what you chose and why. Mark the reason `REASON RECORDED AT THE TIME` or, for your own recollection from this session alone, `REASON RECALLED FROM THIS SESSION`. With neither, write `REASON NOT RECORDED`. If you found no choices, write `BUILDER CHOICES: NONE FOUND`.
 
 ## H5 Implementation summary
 
@@ -147,6 +153,8 @@ Where Git is part of the project's workflow, report: starting commit, resulting 
 ## H16 Deviations and H56 scope expansion
 
 Report every deviation from the approved task or plan, even when the final result looks right: an additional file had to change, a planned test could not run, the environment differed, a tool failed, a requirement was ambiguous and an interpretation was chosen, an evidence path changed, or code that an out-of-scope finding names — or code close enough to affect it — was touched. None: `DEVIATIONS: NONE`.
+
+For an interpretation listed under BUILDER CHOICES (H70), point to its entry from DEVIATIONS instead of repeating it. Even if it was the only deviation, give the pointer instead of `NONE`. Silence alone is no deviation. The stop below still applies.
 
 When the work needed more than the original scope, do not normalize it silently:
 

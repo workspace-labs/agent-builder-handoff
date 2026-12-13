@@ -49,6 +49,7 @@ Never end with "Please review." Write concrete things for the reviewer to determ
 8. **Evidence to check independently** — hashes, measurements, screenshots, logs.
 9. **Known limitations to judge** — acceptable for this gate, or blocking?
 10. **Findings to close or reopen.**
+11. **Builder choices (H70)** — compare the delivered work with the task, project documents and accepted decisions. Can you point to a choice that meets the H70 test but is missing, even if the list says none were found? Does each listed choice match the work and fit the authorized scope? Is each reason marked as recorded, recalled from this session or unrecorded? Does the evidence support or contradict the account?
 
 | Instead of | Write |
 |---|---|
@@ -107,6 +108,8 @@ For a corrective patch (H25 in `specialized-handoff-modes.md`), center the chall
 State the finding as `CORRECTED / DELIVERED FOR RE-REVIEW`. The decision in step 5 is the reviewer's, not the builder's.
 
 ## When no independent review is authorized
+
+Keep **What I chose for you** in the owner's lines even when they stand alone (H69, H70). The report below applies only if the owner asks for it (see Precedence in `SKILL.md`).
 
 If the owner has explicitly decided that no independent review will happen, do not invent a reviewer, a review or a verdict. Use the status `DELIVERED — NO INDEPENDENT REVIEW AUTHORIZED`, record the owner's decision, and replace the challenge list with:
 

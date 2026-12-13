@@ -12,9 +12,9 @@ The skill is in this repo — [`skills/`](skills).
 
 ## In practice
 
-![builderhandoff. One finished job, one handoff, two readers: plain words for you on top, and the proof for the reviewer between a START line and a STOP line.](media/builder-handoff-hero.png)
+![builderhandoff. One finished job, one handoff, two readers: a bright glass board for you with five plain lines, "What I chose for you" lit in blue, and a dark glass board for the reviewer between a START bar and a STOP bar.](media/builder-handoff-hero-v2.jpg)
 
-*One small fix, handed over. The picture shows an earlier example. You now get one more line about what the builder chose for you and why. The reviewer gets the proof, between START and STOP. Then the builder stops.*
+*One finished job, handed over. You read five plain lines, and one of them says what the builder chose for you. The reviewer gets the proof, between START and STOP. Then the builder stops.*
 
 ---
 

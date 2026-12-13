@@ -7,6 +7,9 @@ the builder should record it on the spot — what was open, what they chose and 
 The owner sees it in plain words, even without a review. The reviewer checks
 the choices against the work and looks for any the builder missed.
 
+New hero picture, `media/builder-handoff-hero-v2.jpg`: two glass boards, the
+owner's five lines in front and the reviewer's proof behind.
+
 ---
 
 # Earlier — 2026-11-26
